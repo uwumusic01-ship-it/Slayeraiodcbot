@@ -73,7 +73,7 @@ module.exports = {
 
     container.addTextDisplayComponents(
       new TextDisplayBuilder().setContent(
-        `*Developed with ❤️ by AeroX Development*`
+        `*Developed with ❤️ by Xdrop Development*`
       )
     );
 
@@ -101,11 +101,3 @@ module.exports = {
     });
   }
 };
-
-/*
-: ! Aegis !
-    + Discord: itsfizys
-    + Portfolio: https://itsfiizys.com
-    + Community: https://discord.gg/8wfT8SfB5Z  (AeroX Development )
-    + for any queries reach out Community or DM me.
-*/
