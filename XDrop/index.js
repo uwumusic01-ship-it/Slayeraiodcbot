@@ -98,6 +98,7 @@ const client = new Client({
 
 client.commands = new Collection();
 client.prefixCommands = new Collection();
+client.guildMusicStates = new Map();
 
 
 printLoading('Command modules');

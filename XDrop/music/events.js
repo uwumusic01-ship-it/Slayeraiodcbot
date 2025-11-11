@@ -13,6 +13,19 @@ function setupMusicEvents(client) {
         const channel = client.channels.cache.get(player.textChannel);
         if (!channel) return;
 
+        if (!client.guildMusicStates.has(player.guildId)) {
+            client.guildMusicStates.set(player.guildId, { previousTracks: [] });
+        }
+        
+        const guildState = client.guildMusicStates.get(player.guildId);
+        
+        if (player._lastPlayedTrack && player._lastPlayedTrack !== track) {
+            guildState.previousTracks.unshift(player._lastPlayedTrack);
+            if (guildState.previousTracks.length > 10) {
+                guildState.previousTracks.pop();
+            }
+        }
+
         player._lastPlayedTrack = track;
         
         if (!player._autoplayHistory) {
@@ -48,7 +61,7 @@ function setupMusicEvents(client) {
                     .setStyle(ButtonStyle.Secondary)
                     .setDisabled(disabled),
                 new ButtonBuilder()
-                    .setCustomId('music_skip')
+                    .setCustomId('music_back')
                     .setEmoji(emojis.skip)
                     .setStyle(ButtonStyle.Secondary)
                     .setDisabled(disabled),
@@ -58,7 +71,7 @@ function setupMusicEvents(client) {
                     .setStyle(ButtonStyle.Secondary)
                     .setDisabled(disabled),
                 new ButtonBuilder()
-                    .setCustomId('music_loop')
+                    .setCustomId('music_skip')
                     .setEmoji(emojis.loop)
                     .setStyle(ButtonStyle.Secondary)
                     .setDisabled(disabled),
@@ -202,6 +215,38 @@ function setupMusicEvents(client) {
                             const state = player.isPaused ? `${emojis.pause} Music paused.` : `${emojis.resume} Music resumed.`;
                             const container = new ContainerBuilder()
                                 .addTextDisplayComponents(new TextDisplayBuilder().setContent(state));
+                            await interaction.reply({ 
+                                components: [container], 
+                                flags: MessageFlags.IsPersistent | MessageFlags.IsComponentsV2, 
+                                ephemeral: true 
+                            });
+                            break;
+                        }
+                        case 'music_back': {
+                            const guildState = client.guildMusicStates.get(player.guildId);
+                            
+                            if (!guildState || !guildState.previousTracks || guildState.previousTracks.length === 0) {
+                                const container = new ContainerBuilder()
+                                    .addTextDisplayComponents(new TextDisplayBuilder().setContent(`${emojis.error} No previous track in history!`));
+                                return interaction.reply({ 
+                                    components: [container], 
+                                    flags: MessageFlags.IsPersistent | MessageFlags.IsComponentsV2, 
+                                    ephemeral: true 
+                                });
+                            }
+
+                            const previousTrack = guildState.previousTracks.shift();
+
+                            if (player.currentTrack) {
+                                player.queue.unshift(player.currentTrack);
+                            }
+
+                            player.queue.unshift(previousTrack);
+                            player.skip();
+                            
+                            const container = new ContainerBuilder()
+                                .addTextDisplayComponents(new TextDisplayBuilder().setContent(`${emojis.back} Playing previous track: **[${previousTrack.info.title}](${previousTrack.info.uri})**`));
+                            
                             await interaction.reply({ 
                                 components: [container], 
                                 flags: MessageFlags.IsPersistent | MessageFlags.IsComponentsV2, 
