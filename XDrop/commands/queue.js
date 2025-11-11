@@ -124,7 +124,7 @@ module.exports = {
                     )
                 );
 
-            return { components: [container], flags: MessageFlags.IsPersistent | MessageFlags.IsComponentsV2, fetchReply: true };
+            return { components: [container], flags: MessageFlags.IsPersistent | MessageFlags.IsComponentsV2, fetchReply: true, ephemeral: true };
         };
 
         const response = await interaction.reply(await createQueuePage(1));

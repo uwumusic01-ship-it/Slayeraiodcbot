@@ -92,6 +92,7 @@ module.exports = {
             components: [container],
             fetchReply: true,
             flags: MessageFlags.IsPersistent | MessageFlags.IsComponentsV2,
+            ephemeral: true
         };
         
         const filterMsg = await interaction.reply(replyOptions);
