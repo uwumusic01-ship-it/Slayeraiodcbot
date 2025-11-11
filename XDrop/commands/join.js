@@ -7,7 +7,6 @@ module.exports = {
         .setDescription('Bot joins your voice channel'),
 
     async execute(interaction) {
-
         const channel = interaction.member.voice.channel;
 
         if (!channel) {
@@ -21,28 +20,5 @@ module.exports = {
         });
 
         interaction.reply(`Joined ${channel.name}!`);
-    }
-};
-const { joinVoiceChannel } = require("@discordjs/voice");
-
-module.exports = {
-    name: "join",
-    description: "Bot joins your voice channel",
-
-    execute(client, message, args) {
-
-        const channel = message.member.voice.channel;
-
-        if (!channel) {
-            return message.reply("You must be in a voice channel!");
-        }
-
-        joinVoiceChannel({
-            channelId: channel.id,
-            guildId: message.guild.id,
-            adapterCreator: message.guild.voiceAdapterCreator
-        });
-
-        message.reply(`Joined ${channel.name}!`);
     }
 };
