@@ -1,6 +1,6 @@
 {
-  "music": "<:white_musicnote:1430654046657843266>",
-  "playing": "<a:playing:1437431772848722030>",
+  "music": "<a:nowplaying:1437431772848722030>",
+  "nowplaying": "<a:nowplaying:1437431772848722030>",
   "pause": "<:Pause:1437799897075159142>",
   "resume": "<:resume:1437437952044171286>",
   "play": "<:resume:1437437952044171286> ",
