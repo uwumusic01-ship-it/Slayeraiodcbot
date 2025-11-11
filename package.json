@@ -1,9 +1,9 @@
 {
   "name": "aerox-music",
   "version": "1.0.0",
-  "main": "index.js",
+  "main": "AeroX/index.js",
   "scripts": {
-    "start": "node index.js"
+    "start": "node AeroX/index.js"
   },
   "keywords": [
     "discord",
