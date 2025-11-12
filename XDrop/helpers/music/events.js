@@ -2,8 +2,8 @@ const { ContainerBuilder, TextDisplayBuilder, SectionBuilder, ThumbnailBuilder, 
 const { hexToDecimal } = require('../colorHelper');
 const { MusicCard } = require('../MusicCard');
 const Favorite = require('../../../database/models/Favorite');
-const config = require('../config');
-const emojis = require('../emojis.json');
+const config = require('../../config');
+const emojis = require('../../emojis.json');
 
 
 const musicCard = new MusicCard();
