@@ -13,7 +13,7 @@ const {
 
 module.exports = {
   name: 'about',
-  description: 'Shows information about AeroX Music',
+  description: 'Shows information about Xdrop Music',
   
   async execute(message) {
     const client = message.client;
@@ -21,7 +21,7 @@ module.exports = {
 
     container.addTextDisplayComponents(
       new TextDisplayBuilder().setContent(
-        `# <:aerox:1430794772091768882> About AeroX Music`
+        `# <:aerox:1430794772091768882> About XDrop Music`
       )
     );
 
@@ -31,7 +31,7 @@ module.exports = {
 
     container.addTextDisplayComponents(
       new TextDisplayBuilder().setContent(
-        `<:white_musicnote:1430654046657843266> **AeroX Music** - A powerful Discord music bot designed to bring high-quality music streaming to your server. Enjoy seamless playback, custom playlists, and a rich set of features to enhance your listening experience.`
+        `<:white_musicnote:1430654046657843266> **Xdrop Music** - A powerful Discord music bot designed to bring high-quality music streaming to your server. Enjoy seamless playback, custom playlists, and a rich set of features to enhance your listening experience.`
       )
     );
 
@@ -61,7 +61,7 @@ module.exports = {
 
     container.addMediaGalleryComponents(
       new MediaGalleryBuilder().addItems(
-        new MediaGalleryItemBuilder().setURL("https://cdn.discordapp.com/attachments/1414256332592254986/1430798331524808724/standard_2.gif")
+        new MediaGalleryItemBuilder().setURL("https://cdn.discordapp.com/attachments/1437145875808911482/1437145913075437830/standard.gif?ex=6914d0ee&is=69137f6e&hm=1b36a2c98d57e6bd3f343eb0e22c3b065845a90d55e1f4367c8fa817dc010d4c&")
       )
     );
 
@@ -71,7 +71,7 @@ module.exports = {
 
     container.addTextDisplayComponents(
       new TextDisplayBuilder().setContent(
-        `*Developed with ❤️ by AeroX Development*`
+        `*Developed with 💟 by XDrop Development*`
       )
     );
 
@@ -87,8 +87,8 @@ module.exports = {
           .setStyle(ButtonStyle.Link),
 
         new ButtonBuilder()
-          .setURL(`https://discord.gg/aerox`)
-          .setLabel(`AeroX Development`)
+          .setURL(`https://discord.gg/hXpBCREf8f`)
+          .setLabel(`XDrop Development`)
           .setStyle(ButtonStyle.Link)
       )
     );

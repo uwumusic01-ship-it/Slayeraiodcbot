@@ -85,7 +85,7 @@ function createHelpContainer(categoryKey = null) {
     if (!categoryKey) {
         container
             .addTextDisplayComponents(
-                new TextDisplayBuilder().setContent(`# <:aerox:1430794772091768882> AeroX Music Help`)
+                new TextDisplayBuilder().setContent(`# <:aerox:1430794772091768882> Xdrop Music Help`)
             )
             .addTextDisplayComponents(
                 new TextDisplayBuilder().setContent('Select a category from the menu below to view available commands.')
@@ -110,7 +110,7 @@ function createHelpContainer(categoryKey = null) {
             .addSeparatorComponents(new SeparatorBuilder().setSpacing(SeparatorSpacingSize.Small).setDivider(true));
 
         const commandList = category.commands.map(cmd => 
-            `**${cmd.name}**\n<:reply:1430796944258895913> ${cmd.description}`
+            `**${cmd.name}**\n<:grb:1438013561547788388> ${cmd.description}`
         ).join('\n');
         
         container.addTextDisplayComponents(
@@ -120,7 +120,7 @@ function createHelpContainer(categoryKey = null) {
 
     container
         .addMediaGalleryComponents(
-            new MediaGalleryBuilder().addItems([new MediaGalleryItemBuilder().setURL('https://cdn.discordapp.com/attachments/1414256332592254986/1430798331524808724/standard_2.gif')])
+            new MediaGalleryBuilder().addItems([new MediaGalleryItemBuilder().setURL('https://cdn.discordapp.com/attachments/1437145875808911482/1437145913075437830/standard.gif?ex=6914d0ee&is=69137f6e&hm=1b36a2c98d57e6bd3f343eb0e22c3b065845a90d55e1f4367c8fa817dc010d4c&')])
         )
         .addSeparatorComponents(new SeparatorBuilder().setSpacing(SeparatorSpacingSize.Small).setDivider(true));
 

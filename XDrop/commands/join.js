@@ -1,24 +1,25 @@
 const { SlashCommandBuilder } = require('discord.js');
-const { joinVoiceChannel } = require('@discordjs/voice');
 
 module.exports = {
     data: new SlashCommandBuilder()
         .setName('join')
-        .setDescription('Bot joins your voice channel'),
-
+        .setDescription('Joins the voice channel you are in.'),
     async execute(interaction) {
-        const channel = interaction.member.voice.channel;
-
-        if (!channel) {
-            return interaction.reply('You need to be in a voice channel first!');
+        if (interaction.member.voice.channel) {
+            const connection = await interaction.member.voice.channel.join();
+            await interaction.reply('Joined your voice channel!');
+        } else {
+            await interaction.reply('You need to be in a voice channel to use this command!');
         }
-
-        joinVoiceChannel({
-            channelId: channel.id,
-            guildId: interaction.guild.id,
-            adapterCreator: interaction.guild.voiceAdapterCreator
-        });
-
-        interaction.reply(`Joined ${channel.name}!`);
-    }
+    },
+    name: 'join',
+    description: 'Joins the voice channel you are in.',
+    async executePrefix(message, args) {
+        if (message.member.voice.channel) {
+            const connection = await message.member.voice.channel.join();
+            message.channel.send('Joined your voice channel!');
+        } else {
+            message.channel.send('You need to be in a voice channel to use this command!');
+        }
+    },
 };

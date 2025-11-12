@@ -3,7 +3,7 @@ const { ContainerBuilder, TextDisplayBuilder, SeparatorBuilder, SeparatorSpacing
 const categories = {
     playback: {
         name: 'Music PlayBack',
-        emoji: '<:white_musicnote:1430654046657843266>',
+        emoji: '<a:musicnotes1:1438007982347649166>',
         commands: [
             { name: 'play', description: 'Play a song or add it to the queue' },
             { name: 'pause', description: 'Pause the currently playing song' },
@@ -19,7 +19,7 @@ const categories = {
     },
     queue: {
         name: 'Queue Management',
-        emoji: '<:queue:1430772894337728603>',
+        emoji: '<:queue:1437800893939449977>',
         commands: [
             { name: 'queue', description: 'Show the current song queue' },
             { name: 'shuffle', description: 'Shuffle the queue order' },
@@ -30,17 +30,17 @@ const categories = {
     },
     favorites: {
         name: 'Favourites',
-        emoji: '<:favourite:1430652904183693383>',
+        emoji: '<:favourite:1437438048047730709>',
         commands: [
             { name: 'fav add', description: 'Add a song to your favorites' },
-            { name: 'fav list', description: 'Show your favorite songs' },
+            { name: 'fav list', : 'Show your favorite songs' },
             { name: 'fav play', description: 'Play all songs from your favorites' },
             { name: 'fav remove', description: 'Remove a song from your favorites' }
         ]
     },
     playlists: {
         name: 'Playlists',
-        emoji: '<:white_playlist:1430774609095037139>',
+        emoji: '<:white_playlist:1437439242363076688>',
         commands: [
             { name: 'pl create', description: 'Create a new empty playlist' },
             { name: 'pl save', description: 'Save the current queue as a playlist' },
@@ -58,7 +58,7 @@ const categories = {
     },
     settings: {
         name: 'Settings & Filters',
-        emoji: '<:filter:1430653471366840683>',
+        emoji: '<:filter:1437438146680983622>',
         commands: [
             { name: 'filter', description: 'Apply audio filter (equalizer)' },
             { name: 'loop', description: 'Set repeat mode' },
@@ -69,7 +69,7 @@ const categories = {
     },
     info: {
         name: 'Information',
-        emoji: '<:white_info:1430785710503366697>',
+        emoji: '<:<a:info:1437468303974207609>,
         commands: [
             { name: 'lyrics', description: 'Show the lyrics of the currently playing song' },
             { name: 'ping', description: 'Check the bot\'s latency' },
@@ -79,7 +79,7 @@ const categories = {
     },
     noprefix: {
         name: 'No-Prefix',
-        emoji: '<:white_globe:1431867192957468745>',
+        emoji: '<:Global:1437477633393692682>',
         commands: [
             { name: 'np add', description: 'Grant no-prefix access to a user (Owner only)' },
             { name: 'np remove', description: 'Revoke no-prefix access from a user (Owner only)' },
@@ -94,7 +94,7 @@ function createHelpContainer(categoryKey = null) {
     if (!categoryKey) {
         container
             .addTextDisplayComponents(
-                new TextDisplayBuilder().setContent(`# <:aerox:1430794772091768882> AeroX Music Help`)
+                new TextDisplayBuilder().setContent(`# <:aerox:1430794772091768882> Xdrop Music Help`)
             )
             .addTextDisplayComponents(
                 new TextDisplayBuilder().setContent('Select a category from the menu below to view available commands.')
@@ -129,7 +129,7 @@ function createHelpContainer(categoryKey = null) {
 
     container
         .addMediaGalleryComponents(
-            new MediaGalleryBuilder().addItems([new MediaGalleryItemBuilder().setURL('https://cdn.discordapp.com/attachments/1414256332592254986/1430798331524808724/standard_2.gif')])
+            new MediaGalleryBuilder().addItems([new MediaGalleryItemBuilder().setURL('https://cdn.discordapp.com/attachments/1437145875808911482/1437145913075437830/standard.gif?ex=6914d0ee&is=69137f6e&hm=1b36a2c98d57e6bd3f343eb0e22c3b065845a90d55e1f4367c8fa817dc010d4c&')])
         )
         .addSeparatorComponents(new SeparatorBuilder().setSpacing(SeparatorSpacingSize.Small).setDivider(true));
 
@@ -208,10 +208,3 @@ module.exports = {
     }
 };
 
-/*
-: ! Aegis !
-    + Discord: itsfizys
-    + Portfolio: https://itsfiizys.com
-    + Community: https://discord.gg/8wfT8SfB5Z  (AeroX Development )
-    + for any queries reach out Community or DM me.
-*/
