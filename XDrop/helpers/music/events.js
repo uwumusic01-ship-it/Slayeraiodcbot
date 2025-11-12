@@ -1,7 +1,7 @@
 const { ContainerBuilder, TextDisplayBuilder, SectionBuilder, ThumbnailBuilder, MediaGalleryBuilder, MediaGalleryItemBuilder, SeparatorBuilder, SeparatorSpacingSize, ActionRowBuilder, ButtonBuilder, ButtonStyle, MessageFlags, ComponentType, AttachmentBuilder } = require('discord.js');
 const { hexToDecimal } = require('../colorHelper');
 const { MusicCard } = require('../MusicCard');
-const Favorite = require('../../database/models/Favorite');
+const Favorite = require('../../../database/models/Favorite');
 const config = require('../config');
 const emojis = require('../emojis.json');
 
