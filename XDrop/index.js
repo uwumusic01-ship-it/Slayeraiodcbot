@@ -3,7 +3,7 @@ const { Poru } = require('poru');
 const { Spotify } = require('poru-spotify');
 const fs = require('fs');
 const path = require('path');
-const { setupMusicEvents } = require('./music/events');
+const { setupMusicEvents } = require('./helpers/music/events');
 const config = require('./config');
 
 
