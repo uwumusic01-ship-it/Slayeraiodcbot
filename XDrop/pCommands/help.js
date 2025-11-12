@@ -33,7 +33,7 @@ const categories = {
         emoji: '<:favourite:1437438048047730709>',
         commands: [
             { name: 'fav add', description: 'Add a song to your favorites' },
-            { name: 'fav list', : 'Show your favorite songs' },
+            { name: 'fav list', description: 'Show your favorite songs' },
             { name: 'fav play', description: 'Play all songs from your favorites' },
             { name: 'fav remove', description: 'Remove a song from your favorites' }
         ]
