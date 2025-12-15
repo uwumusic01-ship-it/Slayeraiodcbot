@@ -5,12 +5,12 @@ module.exports = {
     data: new SlashCommandBuilder()
         .setName('ping')
         .setDescription('Check the bot\'s latency'),
-    
+
     async execute(interaction) {
         const sent = await interaction.reply({ 
             content: 'Pinging...', 
             fetchReply: true,
-            ephemeral: true 
+            ephemeral: false // 👈 REMOVE or set to false so everyone can see
         });
 
         const wsLatency = interaction.client.ws.ping;

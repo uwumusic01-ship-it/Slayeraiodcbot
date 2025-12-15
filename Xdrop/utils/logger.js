@@ -228,17 +228,3 @@ class Logger {
 
 const logger = new Logger();
 module.exports = logger;
-/*
-@Author: Aegis
-    + Discord: ._.aegis._.
-    + Community: discord.gg/strelix (Strelix Cloud™)
-    + for any queries reach out Community or DM me.
-*/
-
-/*
-: ! Aegis !
-    + Discord: itsfizys
-    + Portfolio: https://itsfiizys.com
-    + Community: https://discord.gg/8wfT8SfB5Z  (AeroX Development )
-    + for any queries reach out Community or DM me.
-*/

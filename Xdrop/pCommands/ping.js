@@ -1,19 +1,21 @@
-const { ContainerBuilder, TextDisplayBuilder, SeparatorBuilder, SeparatorSpacingSize, MessageFlags } = require('discord.js');
+const { SlashCommandBuilder, ContainerBuilder, TextDisplayBuilder, SeparatorBuilder, SeparatorSpacingSize, MessageFlags } = require('discord.js');
 const emojis = require('../emojis.json');
 
 module.exports = {
-    name: 'ping',
-    description: 'Check the bot\'s latency',
-    
-    async execute(message) {
-        const sent = await message.reply({ 
-            content: 'Pinging...',
-            fetchReply: true
+    data: new SlashCommandBuilder()
+        .setName('ping')
+        .setDescription('Check the bot\'s latency'),
+
+    async execute(interaction) {
+        const sent = await interaction.reply({ 
+            content: 'Pinging...', 
+            fetchReply: true,
+            ephemeral: false // 👈 REMOVE or set to false so everyone can see
         });
 
-        const wsLatency = message.client.ws.ping;
-        const editLatency = sent.createdTimestamp - message.createdTimestamp;
-        const uptime = Math.floor(message.client.uptime / 1000);
+        const wsLatency = interaction.client.ws.ping;
+        const editLatency = sent.createdTimestamp - interaction.createdTimestamp;
+        const uptime = Math.floor(interaction.client.uptime / 1000);
 
         const container = new ContainerBuilder()
             .addTextDisplayComponents(
@@ -30,18 +32,10 @@ module.exports = {
                 new TextDisplayBuilder().setContent(`${emojis.dots} Uptime: \`${uptime}s\``)
             );
 
-        await sent.edit({
+        await interaction.editReply({
             content: null,
             components: [container],
             flags: MessageFlags.IsPersistent | MessageFlags.IsComponentsV2
         });
     },
 };
-
-/*
-: ! Aegis !
-    + Discord: itsfizys
-    + Portfolio: https://itsfiizys.com
-    + Community: https://discord.gg/8wfT8SfB5Z  (AeroX Development )
-    + for any queries reach out Community or DM me.
-*/

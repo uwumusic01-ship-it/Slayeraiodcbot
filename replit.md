@@ -1,7 +1,7 @@
-# AeroX Music Discord Bot
+# Xdrop Music Discord Bot
 
 ## Overview
-AeroX Music is a high-quality Discord music bot powered by LavaLink integration. It supports YouTube and Spotify playback, custom playlists, favorites, and various audio controls.
+Xdrop Music is a high-quality Discord music bot powered by LavaLink integration. It supports YouTube and Spotify playback, custom playlists, favorites, and various audio controls.
 
 **Current State**: Configured and ready to run in Replit environment
 
@@ -161,10 +161,9 @@ Edit `XDrop/config.js` to customize:
 The bot supports both slash commands (`/`) and prefix commands (`,` by default). All user data (playlists, favorites) is stored in SQLite database at `database/aerox_music.db`.
 
 ## Credits
-Developed by **AeroX Development** (Aegis/itsfizys)
-- Discord: `itsfizys`
-- Portfolio: https://itsfiizys.com
-- Community: https://discord.gg/8wfT8SfB5Z
+Developed by **Xdrop Development** (Aegis/itsfizys)
+- Discord: `Slayer`
+- Community: https://discord.gg/hXpBCREf8f
 
 ## License
 ISC License - See README.md for usage terms and restrictions
