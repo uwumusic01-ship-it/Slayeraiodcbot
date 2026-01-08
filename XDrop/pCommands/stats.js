@@ -1,16 +1,17 @@
-const { SlashCommandBuilder, ContainerBuilder, TextDisplayBuilder, SectionBuilder, ThumbnailBuilder, SeparatorBuilder, SeparatorSpacingSize, MessageFlags } = require('discord.js');
+
+const { ContainerBuilder, TextDisplayBuilder, SectionBuilder, ThumbnailBuilder, SeparatorBuilder, SeparatorSpacingSize, MessageFlags } = require('discord.js');
 const { hexToDecimal } = require('../helpers/colorHelper');
 const config = require('../config');
 const emojis = require('../emojis.json');
 
 module.exports = {
-    data: new SlashCommandBuilder()
-        .setName('stats')
-        .setDescription('View bot statistics'),
-
-    async execute(interaction) {
-        const { client } = interaction;
-
+    name: 'stats',
+    description: 'View bot statistics',
+    aliases: ['statistics', 'botinfo'],
+    
+    async execute(message) {
+        const { client } = message;
+        
         const totalGuilds = client.guilds.cache.size;
         const totalUsers = client.guilds.cache.reduce((acc, guild) => acc + guild.memberCount, 0);
         const totalChannels = client.channels.cache.size;
@@ -20,12 +21,12 @@ module.exports = {
         const minutes = Math.floor((uptime % 3600) / 60);
         const seconds = uptime % 60;
         const uptimeString = `${days}d ${hours}h ${minutes}m ${seconds}s`;
-
+        
         const memoryUsage = (process.memoryUsage().heapUsed / 1024 / 1024).toFixed(2);
         const activePlayers = client.poru.players.size;
         const wsLatency = client.ws.ping;
         const nodeCount = client.poru.nodes.size;
-
+        
         const container = new ContainerBuilder()
             .addTextDisplayComponents(
                 new TextDisplayBuilder().setContent(`# ${client.user.username} Statistics`)
@@ -63,10 +64,17 @@ module.exports = {
                 )
             );
 
-        await interaction.reply({
+        await message.reply({
             components: [container],
-            flags: MessageFlags.IsPersistent | MessageFlags.IsComponentsV2,
-            ephemeral: false // 👈 EVERYONE CAN SEE NOW
+            flags: MessageFlags.IsPersistent | MessageFlags.IsComponentsV2
         });
     },
 };
+
+/*
+: ! Aegis !
+    + Discord: itsfizys
+    + Portfolio: https://itsfiizys.com
+    + Community: https://discord.gg/8wfT8SfB5Z  (AeroX Development )
+    + for any queries reach out Community or DM me.
+*/

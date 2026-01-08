@@ -25,7 +25,7 @@ const colors = {
 
 function printHeader() {
     console.log(`\n${colors.CYAN}╭─────────────────────────────────────────────────────────────╮${colors.RESET}`);
-    console.log(`${colors.CYAN}│${colors.RESET}                     ${colors.BOLD}${colors.PURPLE}♪ Xdrop MUSIC ♪${colors.RESET}                     ${colors.CYAN}│${colors.RESET}`);
+    console.log(`${colors.CYAN}│${colors.RESET}                     ${colors.BOLD}${colors.PURPLE}♪ AEROX MUSIC ♪${colors.RESET}                     ${colors.CYAN}│${colors.RESET}`);
     console.log(`${colors.CYAN}│${colors.RESET}              ${colors.DIM}${colors.WHITE}High-Quality • Fast • Reliable${colors.RESET}               ${colors.CYAN}│${colors.RESET}`);
     console.log(`${colors.CYAN}╰─────────────────────────────────────────────────────────────╯${colors.RESET}\n`);
 }
@@ -54,7 +54,7 @@ function printSeparator() {
 function printSystemReady() {
     printSeparator();
     console.log(`\n   ${colors.BOLD}${colors.PURPLE}♪ System Operational ♪${colors.RESET}`);
-    console.log(`   ${colors.DIM}${colors.WHITE}Developed with ${colors.PINK}♡${colors.WHITE} by Quantam Development${colors.RESET}`);
+    console.log(`   ${colors.DIM}${colors.WHITE}Developed with ${colors.PINK}♡${colors.WHITE} by AeroX Development${colors.RESET}`);
     console.log(`   ${colors.DIM}${colors.GRAY}Ready to bring music to your servers${colors.RESET}\n`);
     printSeparator();
     console.log();
@@ -207,7 +207,7 @@ const lavaLinkPromise = new Promise((resolve) => {
 client.poru = new Poru(client, nodes, {
     library: 'discord.js',
     defaultPlatform: config.MUSIC.DEFAULT_PLATFORM,
-    resumeKey: 'XdropMusicBot',
+    resumeKey: 'AeroXMusicBot',
     resumeTimeout: 60,
     reconnectTimeout: 10000,
     reconnectTries: 5,
@@ -403,3 +403,10 @@ client.login(config.BOT_TOKEN).catch((error) => {
     printError(`Failed to login: ${error.message}`);
     process.exit(1);
 });
+/*
+: ! Aegis !
+    + Discord: itsfizys
+    + Portfolio: https://itsfiizys.com
+    + Community: https://discord.gg/8wfT8SfB5Z  (AeroX Development )
+    + for any queries reach out Community or DM me.
+*/
