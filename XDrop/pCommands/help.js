@@ -69,7 +69,7 @@ const categories = {
     },
     info: {
         name: 'Information',
-        emoji: '<:<a:info:1437468303974207609>,
+        emoji: '<a:info:1437468303974207609>',
         commands: [
             { name: 'lyrics', description: 'Show the lyrics of the currently playing song' },
             { name: 'ping', description: 'Check the bot\'s latency' },
