@@ -1,7 +1,26 @@
 
+function extractClientIdFromToken(token) {
+    if (!token) return '';
+    try {
+        const parts = token.split('.');
+        if (parts.length >= 3) {
+            const decoded = Buffer.from(parts[0], 'base64').toString('utf8');
+            if (/^\d+$/.test(decoded)) return decoded;
+        }
+    } catch (e) {}
+    return '';
+}
+
+const BOT_TOKEN = process.env.BOT_TOKEN || '';
+const rawClientId = process.env.CLIENT_ID || '';
+const isClientIdAToken = rawClientId.includes('.');
+const CLIENT_ID = (isClientIdAToken || !rawClientId)
+    ? extractClientIdFromToken(BOT_TOKEN)
+    : rawClientId;
+
 module.exports = {
-    BOT_TOKEN: process.env.BOT_TOKEN || '',
-    CLIENT_ID: process.env.CLIENT_ID || '',
+    BOT_TOKEN,
+    CLIENT_ID,
     OWNER_ID: process.env.OWNER_ID || '',
     PREFIX: ',',
     
