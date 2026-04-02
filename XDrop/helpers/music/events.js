@@ -10,6 +10,7 @@ const musicCard = new MusicCard();
 
 function setupMusicEvents(client) {
     client.poru.on('trackStart', async (player, track) => {
+        console.log(`[TrackStart] "${track?.info?.title}"`);
         const channel = client.channels.cache.get(player.textChannel);
         if (!channel) return;
 
@@ -655,6 +656,7 @@ function setupMusicEvents(client) {
     });
 
     client.poru.on('trackEnd', async (player, track, data) => {
+        console.log(`[TrackEnd] "${track?.info?.title}" reason: ${data?.reason || data}`);
         if (player.updateInterval) clearInterval(player.updateInterval);
     });
 

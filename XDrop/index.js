@@ -247,6 +247,22 @@ client.poru.on('playerDestroy', (player) => {
     
 });
 
+client.poru.on('debug', (node, message) => {
+    console.log(`[Poru Debug][${node}] ${message}`);
+});
+
+client.poru.on('trackEnd', (player, track, reason) => {
+    console.log(`[TrackEnd] "${track?.info?.title}" - reason: ${JSON.stringify(reason)}`);
+});
+
+client.poru.on('trackError', (player, track, error) => {
+    console.error(`[TrackError] "${track?.info?.title}" - error: ${JSON.stringify(error)}`);
+});
+
+client.poru.on('trackStuck', (player, track, payload) => {
+    console.error(`[TrackStuck] "${track?.info?.title}" - threshold: ${payload?.thresholdMs}ms`);
+});
+
 client.once('clientReady', async () => {
     printSuccess(`Authentication successful → ${colors.PURPLE}${client.user.tag}${colors.RESET}`);
     
