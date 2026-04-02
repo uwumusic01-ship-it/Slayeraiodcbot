@@ -1,4 +1,4 @@
-const { SlashCommandBuilder, ContainerBuilder, TextDisplayBuilder, SeparatorBuilder, SeparatorSpacingSize, MessageFlags } = require('discord.js');
+const { SlashCommandBuilder, ContainerBuilder, TextDisplayBuilder, SeparatorBuilder, SeparatorSpacingSize, MessageFlags, PermissionFlagsBits } = require('discord.js');
 const { formatDuration } = require('../helpers/musicHelpers');
 const { hexToDecimal } = require('../helpers/colorHelper');
 const config = require('../config');
@@ -86,6 +86,19 @@ module.exports = {
             });
         }
 
+        const botPermissions = member.voice.channel.permissionsFor(guild.members.me);
+        if (!botPermissions.has(PermissionFlagsBits.Connect) || !botPermissions.has(PermissionFlagsBits.Speak)) {
+            const container = new ContainerBuilder()
+                .addTextDisplayComponents(
+                    new TextDisplayBuilder().setContent(`${emojis.error} I need **Connect** and **Speak** permissions in your voice channel to play music!`)
+                );
+            return interaction.reply({ 
+                components: [container], 
+                flags: MessageFlags.IsPersistent | MessageFlags.IsComponentsV2, 
+                ephemeral: true 
+            });
+        }
+
         await interaction.deferReply();
         const query = options.getString('search');
 
@@ -103,7 +116,6 @@ module.exports = {
         let res;
         try {
             res = await client.poru.resolve({ query, requester: interaction.user });
-            console.log(`[Play Debug] loadType: ${res?.loadType}, tracks: ${res?.tracks?.length ?? 0}`);
         } catch (e) {
             console.error('Poru resolve error:', e);
             const container = new ContainerBuilder()
@@ -202,8 +214,6 @@ module.exports = {
             deaf: true,
         });
 
-        console.log(`[Play Debug] Player state - isPlaying: ${player.isPlaying}, isConnected: ${player.isConnected}, voiceChannel: ${player.voiceChannel}`);
-
         if (player.autoplayEnabled === undefined) player.autoplayEnabled = false;
 
         if (res.loadType === 'playlist' || res.loadType === 'PLAYLIST_LOADED') {
@@ -212,7 +222,6 @@ module.exports = {
                 player.queue.add(track);
             }
 
-            console.log(`[Play Debug] Playlist - queue size: ${player.queue.size}, calling play()`);
             if (!player.isPlaying) player.play();
 
             const container = new ContainerBuilder()
@@ -231,7 +240,6 @@ module.exports = {
             track.info.requester = interaction.user;
             player.queue.add(track);
 
-            console.log(`[Play Debug] Single track "${track.info.title}" - queue size: ${player.queue.size}, calling play()`);
             if (!player.isPlaying) player.play();
 
             const container = new ContainerBuilder()

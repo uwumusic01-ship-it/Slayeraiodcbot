@@ -1,4 +1,4 @@
-const { ContainerBuilder, TextDisplayBuilder, MessageFlags } = require('discord.js');
+const { ContainerBuilder, TextDisplayBuilder, MessageFlags, PermissionFlagsBits } = require('discord.js');
 const { formatDuration } = require('../helpers/musicHelpers');
 const { hexToDecimal } = require('../helpers/colorHelper');
 const config = require('../config');
@@ -15,6 +15,18 @@ module.exports = {
             const container = new ContainerBuilder()
                 .addTextDisplayComponents(
                     new TextDisplayBuilder().setContent(`${emojis.error} You need to be in a voice channel to play music!`)
+                );
+            return message.reply({ 
+                components: [container], 
+                flags: MessageFlags.IsPersistent | MessageFlags.IsComponentsV2
+            });
+        }
+
+        const botPermissions = member.voice.channel.permissionsFor(guild.members.me);
+        if (!botPermissions.has(PermissionFlagsBits.Connect) || !botPermissions.has(PermissionFlagsBits.Speak)) {
+            const container = new ContainerBuilder()
+                .addTextDisplayComponents(
+                    new TextDisplayBuilder().setContent(`${emojis.error} I need **Connect** and **Speak** permissions in your voice channel to play music!`)
                 );
             return message.reply({ 
                 components: [container], 

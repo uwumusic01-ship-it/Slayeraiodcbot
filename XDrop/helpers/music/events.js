@@ -10,7 +10,6 @@ const musicCard = new MusicCard();
 
 function setupMusicEvents(client) {
     client.poru.on('trackStart', async (player, track) => {
-        console.log(`[Music Debug] trackStart fired: "${track?.info?.title}" in guild ${player.guildId}`);
         const channel = client.channels.cache.get(player.textChannel);
         if (!channel) return;
 
@@ -188,9 +187,7 @@ function setupMusicEvents(client) {
                 messageOptions.files = [musicCardAttachment];
             }
 
-            console.log(`[Music Debug] Sending now playing message to channel ${channel.id}`);
             const message = await channel.send(messageOptions);
-            console.log(`[Music Debug] Now playing message sent: ${message.id}`);
             player.nowPlayingMessage = message;
 
             const filter = (i) => i.isButton() && i.message.id === message.id && i.guildId === player.guildId && i.customId.startsWith('music_');

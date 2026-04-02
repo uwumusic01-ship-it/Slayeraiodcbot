@@ -313,7 +313,9 @@ client.on('interactionCreate', async (interaction) => {
         try {
             await command.autocomplete(interaction);
         } catch (error) {
-            console.error(`Autocomplete error for ${interaction.commandName}:`, error);
+            if (error?.code !== 10062) {
+                console.error(`Autocomplete error for ${interaction.commandName}:`, error);
+            }
         }
     }
 });
