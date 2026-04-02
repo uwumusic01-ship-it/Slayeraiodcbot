@@ -10,6 +10,7 @@ const musicCard = new MusicCard();
 
 function setupMusicEvents(client) {
     client.poru.on('trackStart', async (player, track) => {
+        console.log(`[Music Debug] trackStart fired: "${track?.info?.title}" in guild ${player.guildId}`);
         const channel = client.channels.cache.get(player.textChannel);
         if (!channel) return;
 
@@ -805,6 +806,13 @@ function setupMusicEvents(client) {
         if (player._autoplayHistory) {
             player._autoplayHistory.clear();
         }
+    });
+    client.poru.on('trackError', async (player, track, data) => {
+        console.error(`[Music Debug] trackError: "${track?.info?.title}" - ${JSON.stringify(data)}`);
+    });
+
+    client.poru.on('trackStuck', async (player, track, data) => {
+        console.error(`[Music Debug] trackStuck: "${track?.info?.title}" - ${JSON.stringify(data)}`);
     });
 }
 
