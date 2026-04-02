@@ -79,7 +79,7 @@ module.exports = {
             }
         }
 
-        if (!player.isPlaying && player.isConnected) player.play();
+        if (!player.isPlaying) player.play();
 
         const container = new ContainerBuilder()
             .addTextDisplayComponents(

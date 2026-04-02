@@ -97,7 +97,7 @@ module.exports = {
                 player.queue.add(track);
             }
 
-            if (!player.isPlaying && player.isConnected) player.play();
+            if (!player.isPlaying) player.play();
 
             const container = new ContainerBuilder()
                 .addTextDisplayComponents(
@@ -163,7 +163,7 @@ module.exports = {
                 player.queue.add(track);
             }
 
-            if (!player.isPlaying && player.isConnected) player.play();
+            if (!player.isPlaying) player.play();
 
             const container = new ContainerBuilder()
                 .addTextDisplayComponents(
@@ -180,7 +180,7 @@ module.exports = {
             track.info.requester = message.author;
             player.queue.add(track);
 
-            if (!player.isPlaying && player.isConnected) player.play();
+            if (!player.isPlaying) player.play();
 
             const container = new ContainerBuilder()
                 .addTextDisplayComponents(
