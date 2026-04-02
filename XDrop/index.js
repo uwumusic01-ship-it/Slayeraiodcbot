@@ -251,6 +251,17 @@ client.poru.on('debug', (node, message) => {
     console.log(`[Poru Debug][${node}] ${message}`);
 });
 
+client.on('raw', (packet) => {
+    if (packet.t === 'VOICE_STATE_UPDATE') {
+        const d = packet.d;
+        if (d.user_id === client.user?.id) {
+            console.log(`[Voice State] Bot - channel: ${d.channel_id}, session: ${d.session_id}, mute: ${d.mute}, deaf: ${d.deaf}, suppress: ${d.suppress}`);
+        }
+    } else if (packet.t === 'VOICE_SERVER_UPDATE') {
+        console.log(`[Voice Server] guild: ${packet.d.guild_id}, endpoint: ${packet.d.endpoint}, token_present: ${!!packet.d.token}`);
+    }
+});
+
 client.poru.on('trackEnd', (player, track, reason) => {
     console.log(`[TrackEnd] "${track?.info?.title}" - reason: ${JSON.stringify(reason)}`);
 });
