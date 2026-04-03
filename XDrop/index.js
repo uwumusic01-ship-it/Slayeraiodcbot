@@ -248,7 +248,9 @@ client.poru.on('playerDestroy', (player) => {
 });
 
 client.poru.on('debug', (node, message) => {
-    console.log(`[Poru Debug][${node}] ${message}`);
+    if (message.includes('[Voice]') || message.includes('destroyed') || message.includes('connected') || message.includes('Error')) {
+        console.log(`[Poru Debug][${node}] ${message}`);
+    }
 });
 
 client.on('raw', (packet) => {
@@ -319,9 +321,10 @@ client.on('interactionCreate', async (interaction) => {
         try {
             await command.execute(interaction);
         } catch (error) {
+            if (error?.code === 10062 || error?.code === 40060) return;
             console.error(`Error executing ${interaction.commandName}:`, error);
 
-            const errorMessage = { content: 'There was an error executing this command!', ephemeral: true };
+            const errorMessage = { content: 'There was an error executing this command!', flags: 64 };
 
             try {
                 if (!interaction.replied && !interaction.deferred) {
@@ -330,7 +333,9 @@ client.on('interactionCreate', async (interaction) => {
                     await interaction.editReply(errorMessage);
                 }
             } catch (replyError) {
-                console.error('Error sending error response:', replyError);
+                if (replyError?.code !== 10062 && replyError?.code !== 40060) {
+                    console.error('Error sending error response:', replyError);
+                }
             }
         }
     } else if (interaction.isAutocomplete()) {
