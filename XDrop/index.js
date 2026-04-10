@@ -248,6 +248,7 @@ client.poru.on('playerDestroy', (player) => {
 });
 
 client.poru.on('debug', (node, message) => {
+    if (!message) return;
     if (message.includes('[Voice]') || message.includes('destroyed') || message.includes('Error') || message.includes('Ready Payload') || message.includes('Connection closed') || message.includes('Connection ready')) {
         console.log(`[Poru Debug][${node}] ${message}`);
     }

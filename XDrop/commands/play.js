@@ -4,6 +4,18 @@ const { hexToDecimal } = require('../helpers/colorHelper');
 const config = require('../config');
 const emojis = require('../emojis.json');
 
+function startPlay(player) {
+    if (player.isPlaying) return;
+    player._pendingPlay = true;
+    setTimeout(() => {
+        if (player._pendingPlay && !player.isPlaying && player.queue.length > 0) {
+            player._pendingPlay = false;
+            console.log(`[Play] Fallback timer triggered play for guild ${player.guildId}`);
+            player.play();
+        }
+    }, 4000);
+}
+
 module.exports = {
     data: new SlashCommandBuilder()
         .setName('play')
@@ -155,7 +167,7 @@ module.exports = {
                 player.queue.add(track);
             }
 
-            if (!player.isPlaying) player.play();
+            startPlay(player);
 
             const container = new ContainerBuilder()
                 .addTextDisplayComponents(
@@ -222,7 +234,7 @@ module.exports = {
                 player.queue.add(track);
             }
 
-            if (!player.isPlaying) player.play();
+            startPlay(player);
 
             const container = new ContainerBuilder()
                 .addTextDisplayComponents(
@@ -240,7 +252,7 @@ module.exports = {
             track.info.requester = interaction.user;
             player.queue.add(track);
 
-            if (!player.isPlaying) player.play();
+            startPlay(player);
 
             const container = new ContainerBuilder()
                 .addTextDisplayComponents(
